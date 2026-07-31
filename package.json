@@ -1,0 +1,71 @@
+{
+  "name": "vscode-parrot",
+  "displayName": "Parrot Language",
+  "description": "Soporte para el lenguaje Parrot (.pt) — syntax highlighting, snippets, run button",
+  "version": "0.1.0",
+  "publisher": "parrot-lang",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:parrot"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "parrot.runFile",
+        "title": "Parrot: Run",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "parrot.runFile",
+          "group": "navigation",
+          "when": "editorLangId == parrot"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "parrot.runFile",
+          "group": "navigation",
+          "when": "editorLangId == parrot"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "parrot.runFile",
+          "group": "navigation",
+          "when": "resourceLangId == parrot"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "parrot.runFile",
+        "key": "ctrl+shift+p",
+        "when": "editorLangId == parrot"
+      }
+    ],
+    "languages": [
+      {
+        "id": "parrot",
+        "aliases": ["Parrot", "parrot", "pt"],
+        "extensions": [".pt"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "parrot",
+        "scopeName": "source.pt",
+        "path": "./syntaxes/parrot.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "parrot",
+        "path": "./snippets/parrot.code-snippets"
+      }
+    ]
+  }
+}

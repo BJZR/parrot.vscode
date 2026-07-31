@@ -1,0 +1,113 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Parrot",
+  "scopeName": "source.pt",
+  "fileTypes": ["pt"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#booleans" },
+    { "include": "#macros" },
+    { "include": "#function-call" },
+    { "include": "#imports" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.pt"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.pt",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.pt"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b[0-9]+(\\.[0-9]+)?\\b",
+          "name": "constant.numeric.pt"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(import|type|macro|struct|union|enum|func|return|if|elif|else|while|for|switch|case|default)\\b",
+          "name": "keyword.control.pt"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "match": "\\b(i8|u8|i16|u16|i32|u32|i64|u64|f32|f64|string|byte|bool|void)\\b",
+          "name": "storage.type.pt"
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "match": "\\b(true|false)\\b",
+          "name": "constant.language.pt"
+        }
+      ]
+    },
+    "macros": {
+      "patterns": [
+        {
+          "begin": "\\b(macro)\\s+",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.pt" }
+          },
+          "end": "$",
+          "name": "meta.macro.pt",
+          "patterns": [
+            {
+              "match": "[a-zA-Z_][a-zA-Z0-9_]*",
+              "name": "entity.name.function.pt"
+            }
+          ]
+        }
+      ]
+    },
+    "function-call": {
+      "patterns": [
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*\\(",
+          "captures": {
+            "1": { "name": "entity.name.function.pt" }
+          }
+        }
+      ]
+    },
+    "imports": {
+      "patterns": [
+        {
+          "match": "\\b(import)\\s+([a-zA-Z_][a-zA-Z0-9_.]*)",
+          "captures": {
+            "1": { "name": "keyword.control.pt" },
+            "2": { "name": "entity.name.namespace.pt" }
+          }
+        }
+      ]
+    }
+  }
+}
